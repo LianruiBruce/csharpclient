@@ -1,0 +1,38 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ClientGUI.MainPage">
+    <StackLayout>
+        <StackLayout x:Name="WelcomeScreen">
+            <Label Text="Agario Game" FontSize="Large" HorizontalOptions="CenterAndExpand" Margin="0,20,0,0" />
+            <Entry x:Name="PlayerNameEntry" Placeholder="Enter your player name" Margin="20" />
+            <Entry x:Name="HostIPEndPoint" Placeholder="Enter the host IP address and port" Margin="20" />
+            <Button x:Name="ConnectButton" Text="Connect" Margin="20" Clicked="ConnectButton_Clicked"/>
+        </StackLayout>
+
+        <StackLayout x:Name="GameScreen" IsVisible="false">
+            <Label x:Name="MassLabel" Text="Agario Game" FontSize="Medium" HorizontalOptions="CenterAndExpand" Margin="0,20,20,0" />
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Label x:Name="CircleCenter" Text="Center:" WidthRequest="300"/>
+                <Label x:Name="Direction" Text="Direction:" WidthRequest="500"/>
+                <Button Text="Close Game" x:Name="CloseButton" Clicked="CloseButton_Clicked" />
+                <Entry x:Name="keyboard" Text="" MaxLength="1" IsVisible="true" TextChanged="TapSpace"/>
+            </HorizontalStackLayout>
+            <VerticalStackLayout>
+                <Label x:Name="FPSLabel" Text="FPSLabel:" WidthRequest="1000"/>
+            </VerticalStackLayout>
+            <GraphicsView 
+                    x:Name="PlaySurface"
+                    VerticalOptions="Center"
+                    BackgroundColor="Blue"
+                    HeightRequest="500"
+                    WidthRequest="500"
+                    >
+                <GraphicsView.GestureRecognizers>
+                    <PointerGestureRecognizer PointerMoved="PointerChanged"/>
+                    <TapGestureRecognizer Tapped="OnTap"/>
+                    <PanGestureRecognizer PanUpdated="PanUpdated"/>
+                </GraphicsView.GestureRecognizers>
+            </GraphicsView>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>
